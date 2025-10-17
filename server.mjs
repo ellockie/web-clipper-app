@@ -89,6 +89,11 @@ app.post("/capture", async (req, res) => {
       .filter((line) => line.trim().length > 0)
       .join("\n");
 
+    const capturedElements = items
+      .map((it) => it.html || "")
+      .filter((html) => html.trim().length > 0)
+      .join("\n");
+
     const pretty = (obj) => htmlEscape(JSON.stringify(obj, null, 2));
 
     const html = `<!doctype html>
@@ -124,6 +129,12 @@ Selector: <code>${htmlEscape(selector)}</code> • Mode: <code>${htmlEscape(
 
 <h2>Raw Text</h2>
 <pre>${rawTextLines}</pre>
+
+
+<h2>Captured Elements</h2>
+<div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0; background: #f9f9f9;">
+${capturedElements}
+</div>
 
 
 <h2>Items (${items.length})</h2>
