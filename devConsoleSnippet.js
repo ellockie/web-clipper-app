@@ -1,12 +1,12 @@
 (() => {
   const selector = prompt(
     "CSS selector (e.g. a[aria-label], .js-issue .ghx-summary)",
-    ".ghx-issue .ghx-summary"
+    ".js-issue .ghx-summary"
   );
   if (!selector) return;
   const mode = prompt(
     'What to extract? "text" | "html" | "@attrName" (e.g. @href, @title)',
-    "text"
+    "html"
   );
 
   const nodes = Array.from(document.querySelectorAll(selector));
