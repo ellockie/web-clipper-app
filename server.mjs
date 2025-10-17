@@ -29,9 +29,9 @@ const safe = (s = "") =>
 const tsForName = (d = new Date()) =>
   d
     .toISOString()
-    .replace("T", " ")
-    .replace(/\..+Z$/, " UTC")
-    .replace(/:/g, "-"); // e.g., 2025-10-17 01-05-22 UTC
+    .replace("T", "__")
+    .replace(/\..+Z$/, "__UTC")
+    .replace(/:/g, "."); // e.g., 2025-10-17__01.05.22__UTC
 
 const htmlEscape = (s = "") =>
   s
@@ -103,13 +103,33 @@ app.post("/capture", async (req, res) => {
 <title>Capture • ${htmlEscape(title)}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
-body { font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; padding: 24px; }
+body {
+  font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  padding: 24px;
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+}
 header { margin-bottom: 20px; }
-code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background-color: #2d2d2d;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+pre {
+  background-color: #2d2d2d;
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
 ol { padding-left: 1.5em; }
 li { margin-bottom: 10px; }
 details { margin-top: 6px; }
-.meta { color: #555; }
+.meta { color: #b0b0b0; }
+h1, h2 { color: #ffffff; }
+a { color: #4da6ff; }
+a:visited { color: #b366ff; }
+summary { cursor: pointer; color: #4da6ff; }
 </style>
 </head>
 <body>
@@ -132,7 +152,7 @@ Selector: <code>${htmlEscape(selector)}</code> • Mode: <code>${htmlEscape(
 
 
 <h2>Captured Elements</h2>
-<div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0; background: #f9f9f9;">
+<div style="border: 1px solid #444; padding: 10px; margin: 10px 0; background: #2a2a2a; border-radius: 6px;">
 ${capturedElements}
 </div>
 
@@ -149,6 +169,7 @@ ${listItems}
 </html>`;
 
     await fs.writeFile(fpath, html, "utf8");
+    console.log(`📝 Web capture saved to ${fname}`);
     res.json({ ok: true, path: fpath, file: fname, dir: OUT_DIR });
   } catch (err) {
     console.error(err);
