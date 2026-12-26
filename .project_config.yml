@@ -1,0 +1,20 @@
+# .project_config.yml, read by project_menu.ps1 / project_menu.sh
+# Aliases: .m (menu) | .m1 (run) | .m2 (setup) | .m3 (how-to-run / activate)
+# Schema: AGENTS.md next to project_menu.ps1 (Dropbox/___Projects/___Project_menu).
+#
+# Drafted by Project_launcher from the files found here. Review it before running.
+# Found package.json (scripts: test, start).
+project:
+  project_name: "web_clipper_app"
+  vename: "web_clipper_app"
+  config_version: 4
+  project_version: "1.0.0"
+  env_manager: "pnpm"
+  platforms_supported: ""  # subset of: PC, Linux, Mac. Empty = any.
+
+  # Web app (any type): opens http://localhost:<fe_port>, then runs be_start_command.
+  # fe_port: 3000
+  # be_start_command: ""
+
+  run_command: "pnpm run start"
+  # setup_command: ""            # default: <package_manager> install
