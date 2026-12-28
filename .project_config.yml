@@ -5,7 +5,7 @@
 # Drafted by Project_launcher from the files found here. Review it before running.
 # Found package.json (scripts: test, start).
 project:
-  project_name: "web_clipper_app"
+  project_name: "Web Clipper App"
   vename: "web_clipper_app"
   config_version: 4
   project_version: "1.0.0"
